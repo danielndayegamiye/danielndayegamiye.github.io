@@ -12,8 +12,9 @@ body{max-width:1140px}.layout{display:grid;grid-template-columns:260px minmax(0,
 @media(max-width:620px){#research article:first-child{display:block}figure{margin-top:20px}nav{gap:10px;font-size:12px}header b{font-size:22px}.contacts a{font-size:13px;gap:5px}.contacts{gap:10px}h2{font-size:33px}}
 .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline}.entry+.entry{border-top:1px dashed #c7cfc4;margin-top:20px;padding-top:20px}.entry h3{font-size:23px;margin:0}.entry p{margin:0;grid-column:1/-1}.entry span{font-size:14px;color:#416351}.entry strong{font-size:15px;color:#245540}#papers a.link{display:inline-block;margin-right:24px;font-size:15px}#papers h3{max-width:42ch}#papers p{margin:10px 0}#teaching{margin-top:16px}#teaching .grid{margin-top:20px;gap:24px}#research h3{margin:8px 0}#research p{margin:10px 0}section{scroll-margin-top:10px}
 @media(max-width:680px){.entry{grid-template-columns:1fr}header{gap:10px}nav{flex-wrap:wrap;justify-content:end;gap:8px 13px}nav a:last-child{display:none}nav{font-size:13px}}@media(max-width:390px){header{display:block}nav{justify-content:space-between;gap:5px}}
+#projects .grid{gap:30px}#projects article{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid #416351;padding-top:16px}#projects h3{margin-bottom:0}#projects .link{margin-top:auto;font-size:15px;color:#18583d}nav{flex-wrap:wrap}@media(max-width:540px){header{display:block}nav{justify-content:flex-start;gap:6px 15px;margin-top:10px}}
 </style>
-<header id="top"><a href="#top" aria-label="Daniel Ndayegamiye"><b>DN<i>.</i></b></a><nav><a href="#research">Research</a><a href="#papers">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="daniel_ndayegamiye_CV.pdf">CV ↗</a></nav></header>
+<header id="top"><a href="#top" aria-label="Daniel Ndayegamiye"><b>DN<i>.</i></b></a><nav><a href="#research">Research</a><a href="#papers">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="daniel_ndayegamiye_CV.pdf">CV ↗</a></nav></header>
 <div class="layout"><aside>
 <img src="https://github.com/danielndayegamiye.png?size=460" alt="Daniel Ndayegamiye">
 <div><h1>Daniel Ndayegamiye<i>.</i></h1><p>PhD Student in Computer Science<br>Tennessee Tech University<br>Cookeville, TN</p>
@@ -38,6 +39,14 @@ body{max-width:1140px}.layout{display:grid;grid-template-columns:260px minmax(0,
 <p><strong>Daniel Ndayegamiye</strong>, Jesse Roberts, and Benjamin Frey<br><em>The International FLAIRS Conference Proceedings</em>, 39(1), 2026</p>
 <p>Of the properties we measured, normalized entropy had the strongest correlation with translation quality. It measures how evenly a tokenizer uses its vocabulary. Splitting words into individual characters did not improve BLEU scores.</p>
 <a class="link" href="https://doi.org/10.32473/flairs.39.1.141784">Read paper ↗</a><a class="link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=bvRf8EoAAAAJ&amp;citation_for_view=bvRf8EoAAAAJ:u-x6o8ySG0sC">Google Scholar ↗</a></article></section>
+<section id="projects"><h2>Selected projects</h2><div class="grid">
+<article><small>Python · XGBoost</small><h3>Electrical fault diagnosis</h3>
+<p>I built a system that detects electrical faults from voltage and current readings. To diagnose a fault, it combines four predictions into a single code, one for each of the three phases and one for ground.</p>
+<a class="link" aria-label="Electrical fault diagnosis on GitHub" href="https://github.com/danielndayegamiye/fault-agent-system">View repository ↗</a></article>
+<article><small>PyTorch · Course project</small><h3>Handwritten digit recognition</h3>
+<p>I adapted a course baseline for classifying handwritten digits on MNIST. In my fork, I replaced tanh with ReLU, changed the residual network’s depth and width, and extended training from 10 to 15 epochs.</p>
+<a class="link" aria-label="MNIST course fork on GitHub" href="https://github.com/danielndayegamiye/AI4200-imagenet32x32-baseline-model">View course fork ↗</a></article>
+</div></section>
 <section id="education"><h2>Education</h2>
 <article class="entry"><h3>PhD in Computer Science</h3><span>Aug 2025 – May 2029 (expected)</span><p><strong>Tennessee Tech University</strong></p><p>Advised by Dr. Jesse Roberts</p></article>
 <article class="entry"><h3>MS in Computer Science</h3><span>Aug 2023 – Aug 2025</span><p><strong>Oklahoma Christian University</strong></p><p>Artificial intelligence emphasis · GPA 4.00/4.00</p></article>
