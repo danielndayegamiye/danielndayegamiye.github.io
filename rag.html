@@ -31,21 +31,21 @@
 <script>
 const $=id=>document.getElementById(id);
 const samples=[
-['Translation study','We compared seven byte pair encoding (BPE) tokenizers for English–Cherokee translation. We adapted BART to use a custom source vocabulary while retaining its pretrained English vocabulary.','https://doi.org/10.32473/flairs.39.1.141784'],
+['Translation study','The translation study compared 7 tokenizers for English–Cherokee translation. These tokenizers used byte pair encoding (BPE). We adapted BART to use a custom source vocabulary while retaining its pretrained English vocabulary.','https://doi.org/10.32473/flairs.39.1.141784'],
 ['Translation study','Normalized entropy had the strongest correlation with translation quality. It measures how evenly a tokenizer uses its vocabulary. Character-level tokenization did not improve BLEU scores.','https://doi.org/10.32473/flairs.39.1.141784'],
 ['Vector graphics','The vision-language model converts a raster image into SVG code. SVG represents shapes as editable paths and curves. The browser renders the code into a drawing for visual comparison with the input image.','index.html#research'],
 ['Vector graphics','I check whether the original SVG renders before applying automated repair. Reporting repaired and original outputs separately reveals when the model stops halfway through a path.','index.html#research'],
 ['Electrical faults','The fault detector uses three-phase current and voltage readings to identify electrical faults. A separate diagnostic model uses four binary predictions, one for each phase and one for ground.','https://github.com/danielndayegamiye/fault-agent-system'],
 ['Electrical faults','The team proposed SHAP explanations to show which measurements influenced each prediction. A decision layer would flag unreliable sensor readings for review.','index.html#projects']
 ];
-const examples=['How many tokenizers were compared?','Why check SVG repair?','What do the four predictions represent?'];
+const examples=['How many tokenizers were compared?','What do I check before SVG repair?','What readings does the fault detector use?'];
 const stops=new Set('a an and are as at be by can did do does for from had has have how i in into is it many of on or our the their this to was we were what when where which who why with you your'.split(' '));
 function words(s){return (s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>!stops.has(w)).map(w=>({compared:'compare',comparing:'compare',tokenization:'tokenizer',repaired:'repair',repairing:'repair',measures:'measure',measured:'measure',uses:'use',used:'use',represent:'representation',represents:'representation'}[w]||w.replace(/s$/,'')))}
 function rank(q,docs){
  const keys=[...new Set(words(q))],tokens=docs.map(d=>words(d[1])),N=docs.length,avg=tokens.reduce((s,t)=>s+t.length,0)/N||1;
  const idf=keys.map(k=>Math.log(1+(N-tokens.filter(t=>t.includes(k)).length+.5)/(tokens.filter(t=>t.includes(k)).length+.5)));
  return tokens.map((t,i)=>{let score=0,hits=0;keys.forEach((k,j)=>{const f=t.filter(x=>x===k).length;if(f){hits++;score+=idf[j]*f*2.2/(f+1.2*(.25+.75*t.length/avg))}});return {i,score,hits}})
- .filter(r=>r.hits&&r.hits>=Math.ceil(keys.length*.25)).sort((a,b)=>b.score-a.score).slice(0,3)
+ .filter(r=>r.hits&&r.hits>=Math.ceil(keys.length*.25)).sort((a,b)=>b.score-a.score).filter((r,i,all)=>r.score>=all[0].score*.52).slice(0,3)
 }
 let docs=samples,context=[],question='',revision=0,model;
 function put(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
