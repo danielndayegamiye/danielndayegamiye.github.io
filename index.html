@@ -22,6 +22,7 @@ body{max-width:1140px}.layout{display:grid;grid-template-columns:260px minmax(0,
 #projects .grid{gap:30px}#projects article{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid #416351;padding-top:16px}#projects h3{margin-bottom:0}#projects .link{margin-top:auto;font-size:15px;color:#18583d}nav{flex-wrap:wrap}@media(max-width:540px){header{display:block}nav{justify-content:flex-start;gap:6px 15px;margin-top:10px}}
 #projects .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:25px;align-items:center;margin-bottom:34px;padding-top:23px}#projects .feature h3{margin-top:10px}.plot{width:100%;padding:18px;background:#e7efe6;border-radius:14px}.plot select{font:600 15px Arial;color:#184f3c;background:white;border:1px solid #afbfaf;border-radius:7px;padding:10px;width:100%}.barline{font-size:14px;display:flex;justify-content:space-between;margin:14px 0 5px;font-variant-numeric:tabular-nums}.track{background:#d5e1d6;border-radius:3px;overflow:hidden}.track i{display:block;height:10px;border-radius:3px;background:#62776e}.plot figcaption{font-size:13px;line-height:1.45;margin-top:15px;color:#394f47}.plot label{margin-bottom:7px}.flow{font-size:14px;color:#184f3c;padding:10px 0;font-weight:bold}#projects details{margin:0 0 16px}#projects details p{font-size:14px}.contacts{gap:7px}@media(max-width:1040px){#projects .feature{grid-template-columns:1fr;gap:12px}.plot{margin-top:4px}}@media(max-height:780px){aside{position:static}}
 .portrait{overflow:hidden;position:relative;padding:0;box-shadow:0 0 0 4px #faf9f4,0 0 0 5px #bdcbbf}.portrait img{position:absolute;width:143%;height:auto;left:-18%;top:-2%}
+@media(max-width:900px){aside #internships{grid-column:1/-1;margin:20px 0 0;padding:12px 15px;background:#e5eee3;border-left:3px solid #18583d;border-radius:0 8px 8px 0;font-size:15px;line-height:1.5}aside #internships a{display:inline-block;font-weight:600}}
 </style>
 <header id="top"><a href="#top" aria-label="Daniel Ndayegamiye"><b>DN<i>.</i></b></a><nav><a href="#research">Research</a><a href="#papers">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="daniel_ndayegamiye_CV.pdf">CV ↗</a></nav></header>
 <div class="layout"><aside>
@@ -99,4 +100,16 @@ slider.oninput=draw;draw();
 const tokens='The bird flies over water'.split(' '),box=document.querySelector('#words');
 tokens.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.className='btn';b.style.cssText='border:0;padding:12px;margin-right:4px;cursor:pointer';box.append(b);b.onclick=()=>{[...box.children].forEach((e,j)=>{e.style.opacity=j>i?.32:1;e.style.background=j===i?'#b64218':'';e.setAttribute('aria-pressed',j===i)});document.querySelector('#answer').textContent='At “'+t+'” the decoder can attend to “'+tokens.slice(0,i+1).join(' ')+'”. '+(i<4?'The next word to predict is “'+tokens[i+1]+'”.':'All five words are visible.')}});box.children[2].click()
 if(new Date()>=new Date('2027-06-01T00:00:00Z')) document.getElementById('internships')?.remove()
+const opportunity=document.getElementById('internships');
+if(opportunity){
+  const anchor=document.createComment('Internship notice');
+  opportunity.before(anchor);
+  const compact=matchMedia('(max-width:900px)');
+  function placeNotice(){
+    if(compact.matches) document.querySelector('aside .contacts').before(opportunity);
+    else anchor.after(opportunity);
+  }
+  compact.addEventListener('change',placeNotice);
+  placeNotice();
+}
 </script></html>
