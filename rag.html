@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the research notes · Daniel Ndayegamiye</title>
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{background:#faf9f4;color:#182f26;font:16px/1.55 system-ui,sans-serif;margin:auto;width:min(1060px,91%)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:22px 0;font-size:14px;border-bottom:1px solid #c9d1c8}header b{font:bold 26px Georgia;letter-spacing:-2px}i,em{color:#b6441b}a,summary{color:#17533e;text-underline-offset:4px}header a{text-decoration:none}h1,h2{font:normal clamp(40px,5.4vw,66px)/1.06 Georgia;letter-spacing:-.05em;margin:13px 0}h2{font-size:30px}p{margin:10px 0 18px}small,label{font:12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:#35634f}main{padding:42px 0}form{display:flex;border:1px solid #789383;background:white;padding:7px;border-radius:13px;margin:10px 0;gap:6px}input{min-width:0;flex:1;font:inherit;padding:8px;border:none}button,summary{cursor:pointer}button{font:inherit;font-size:14px;background:#174e39;color:white;border:0;border-radius:8px;padding:11px 17px}button:hover{background:#a83c16}button:disabled{opacity:.65;cursor:wait}.ghost{background:transparent;border:1px solid #bacbbf;border-radius:22px;color:#1a503e;padding:6px 13px}.ghost:hover{background:#e0ecdf}#examples{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 30px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}article{background:#e5eee3;padding:25px;border-radius:15px;overflow-wrap:anywhere}aside{padding:14px 4px;min-width:0;overflow-wrap:anywhere}.source,details{border-top:1px solid #bfccbf;padding:15px 0}summary{font-weight:600}.source p,details p{font-size:15px;margin:7px 0}.note,footer{font-size:13px;color:#45594e}.note{margin:9px 0}#answer{font:23px/1.4 Georgia;margin:17px 0}#answer a{font:14px system-ui}#generated{font-size:18px;border-left:3px solid #a83c16;padding-left:14px}mark{background:#f6dfba;color:inherit}#library{margin-top:22px}footer{border-top:1px solid #bfccbf;border-bottom:none}textarea{width:100%;font:inherit;padding:12px;background:white;border:1px solid #789383;border-radius:8px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ba531e;outline-offset:3px}@media(max-width:740px){.grid{grid-template-columns:1fr;gap:10px}article{padding:19px}main{padding:25px 0}form{flex-direction:column}input{width:100%}#examples{margin-bottom:20px}}
+</style>
+<header><a href="index.html#projects"><b>DN<i>.</i></b>　 Daniel Ndayegamiye</a><a href="index.html#projects">← Portfolio</a></header>
+<main>
+<small>Interactive project　 /　 Retrieval-augmented generation</small>
+<h1>Ask the <em>research notes.</em></h1>
+<p>Try a question, check which passages were retrieved, then generate an answer from those passages.</p>
+<label for="query" id="scope">Search the sample notes</label>
+<form id="search"><input id="query" required maxlength="250" placeholder="Ask a question…" autocomplete="off"><button>Find evidence →</button></form>
+<div id="examples"></div>
+<div class="grid">
+<article aria-live="polite"><small id="mode">Retrieved excerpt</small><div id="answer"></div>
+<div id="modelbox"><button id="generate">Generate with FLAN-T5</button>
+<p class="note" id="status">Optional model download from Hugging Face (about 100 MB). Generation runs on this device. Check the result against the passages.</p><div id="generated"></div></div></article>
+<aside><div class="row"><h2>Evidence</h2><small id="count"></small></div><div id="sources"></div></aside>
+</div>
+<details id="library"><summary>Browse the sample documents</summary><div id="docs"></div></details>
+<details><summary>Try your own text</summary><p>Paste up to 12,000 characters of non-sensitive text. Separate passages with blank lines. The text stays in this tab and replaces the samples until you reset or reload.</p>
+<textarea id="custom" rows="5" maxlength="12000" aria-label="Document text"></textarea><div class="row"><button id="use">Use my text</button><button id="reset" class="ghost">Restore samples</button></div><p role="status" id="notice"></p></details>
+<details><summary>How it works and where it can fail</summary>
+<p>This browser adaptation of my Streamlit project ranks passages with BM25, a word-based retrieval method. It gives uncommon terms more weight and adjusts for passage length. Scores are relative to each query. A high score does not guarantee a correct answer.</p>
+<p>The first result quotes the best match. The optional <a href="https://huggingface.co/Xenova/flan-t5-small">FLAN-T5 Small</a> model uses up to three retrieved passages, with the highest-ranked first. The evidence numbers identify the context supplied to the model. Generated text can contain mistakes. The demo loads Transformers.js from jsDelivr and model files from Hugging Face. Questions and passages are processed locally.</p>
+<button id="evaluate" class="ghost">Run sample retrieval checks</button><div id="tests" aria-live="polite"></div></details>
+</main><footer>Daniel Ndayegamiye <a href="https://github.com/danielndayegamiye/danielndayegamiye.github.io/blob/main/rag.html">View demo source ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const samples=[
+['Translation study','We compared seven byte pair encoding (BPE) tokenizers for English–Cherokee translation. We adapted BART to use a custom source vocabulary while retaining its pretrained English vocabulary.','https://doi.org/10.32473/flairs.39.1.141784'],
+['Translation study','Normalized entropy had the strongest correlation with translation quality. It measures how evenly a tokenizer uses its vocabulary. Character-level tokenization did not improve BLEU scores.','https://doi.org/10.32473/flairs.39.1.141784'],
+['Vector graphics','The vision-language model converts a raster image into SVG code. SVG represents shapes as editable paths and curves. The browser renders the code into a drawing for visual comparison with the input image.','index.html#research'],
+['Vector graphics','I check whether the original SVG renders before applying automated repair. Reporting repaired and original outputs separately reveals when the model stops halfway through a path.','index.html#research'],
+['Electrical faults','The fault detector uses three-phase current and voltage readings to identify electrical faults. A separate diagnostic model uses four binary predictions, one for each phase and one for ground.','https://github.com/danielndayegamiye/fault-agent-system'],
+['Electrical faults','The team proposed SHAP explanations to show which measurements influenced each prediction. A decision layer would flag unreliable sensor readings for review.','index.html#projects']
+];
+const examples=['How many tokenizers were compared?','Why check SVG repair?','What do the four predictions represent?'];
+const stops=new Set('a an and are as at be by can did do does for from had has have how i in into is it many of on or our the their this to was we were what when where which who why with you your'.split(' '));
+function words(s){return (s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>!stops.has(w)).map(w=>({compared:'compare',comparing:'compare',tokenization:'tokenizer',repaired:'repair',repairing:'repair',measures:'measure',measured:'measure',uses:'use',used:'use',represent:'representation',represents:'representation'}[w]||w.replace(/s$/,'')))}
+function rank(q,docs){
+ const keys=[...new Set(words(q))],tokens=docs.map(d=>words(d[1])),N=docs.length,avg=tokens.reduce((s,t)=>s+t.length,0)/N||1;
+ const idf=keys.map(k=>Math.log(1+(N-tokens.filter(t=>t.includes(k)).length+.5)/(tokens.filter(t=>t.includes(k)).length+.5)));
+ return tokens.map((t,i)=>{let score=0,hits=0;keys.forEach((k,j)=>{const f=t.filter(x=>x===k).length;if(f){hits++;score+=idf[j]*f*2.2/(f+1.2*(.25+.75*t.length/avg))}});return {i,score,hits}})
+ .filter(r=>r.hits&&r.hits>=Math.ceil(keys.length*.25)).sort((a,b)=>b.score-a.score).slice(0,3)
+}
+let docs=samples,context=[],question='',revision=0,model;
+function put(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function run(){
+ revision++;question=$('query').value.trim();const results=question?rank(question,docs):[];
+ context=results.map(r=>docs[r.i][1]);$('sources').replaceChildren();$('answer').replaceChildren();$('generated').replaceChildren();
+ $('modelbox').hidden=!results.length;$('count').textContent=results.length+' / '+docs.length+' passages';
+ $('mode').textContent=results.length?'Top excerpt':'Search';
+ if(!results.length){$('answer').textContent=question?'No close match. Try a term from the documents.':'Enter a question about your text.';return}
+ $('answer').textContent=context[0]+' ';put($('answer'),'a','[1]').href='#e1';
+ results.forEach(({i,score},j)=>{const [title,body,url]=docs[i],el=put($('sources'),'div','');el.className='source';el.id='e'+(j+1);
+ put(el,'small','['+(j+1)+'] '+title+' · BM25 '+score.toFixed(2));const p=put(el,'p','');
+ const terms=new Set(words(question));for(const part of body.split(/([\p{L}\p{N}]+)/u))if(terms.has(words(part)[0]))put(p,'mark',part);else p.append(part);
+ if(url)put(el,'a','Open source ↗').href=url;
+ })
+}
+$('search').onsubmit=e=>{e.preventDefault();run()};
+$('query').oninput=()=>{revision++;$('modelbox').hidden=true;$('answer').textContent='Select Find evidence to search.';$('sources').replaceChildren();$('count').textContent='';$('mode').textContent='Search'};
+examples.forEach(q=>{put($('examples'),'button',q).className='ghost';$('examples').lastChild.onclick=()=>{$('query').value=q;run()}});
+samples.forEach(([title,text,url],i)=>{put($('docs'),'h3',(i+1)+' · '+title);put($('docs'),'p',text);put($('docs'),'a','Open source ↗').href=url});
+$('use').onclick=()=>{const t=$('custom').value.trim();if(!t){$('notice').textContent='Paste some text first.';return}
+ docs=t.split(/\n\s*\n/).flatMap(s=>s.match(/[\s\S]{1,440}(?:\s|$)|[\s\S]{1,440}/g)||[]).filter(s=>s.trim()).map((s,i)=>['Passage '+(i+1),s.trim()]);
+ $('scope').textContent='Search your text';$('examples').replaceChildren();$('notice').textContent=docs.length+' passages loaded.';$('query').value='';run();$('query').focus()};
+$('reset').onclick=()=>{$('custom').value='';location.reload()};
+$('generate').onclick=async()=>{
+ const rev=revision,b=$('generate'),status=$('status');b.disabled=true;$('generated').replaceChildren();
+ try{
+ if(!model){status.textContent='Loading the language model…';const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+ env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;
+ model=await pipeline('text2text-generation','Xenova/flan-t5-small',{progress_callback:p=>{if(p.status==='progress'&&p.total)status.textContent='Loading '+p.file.split('/').pop()+' · '+Math.round(p.progress)+'%'}})}
+ if(rev!==revision){status.textContent='Model ready. Generate an answer for this question.';return}
+ status.textContent='Generating on this device…';
+ const prompt='Answer the question using only the following context. If the answer is missing, say unknown.\nQuestion: '+question+'\nContext: '+context.join(' ').slice(0,1050)+'\nAnswer:';
+ const [out]=await model(prompt,{max_new_tokens:64,do_sample:false});
+ status.textContent='Model ready. Check generated answers against the evidence.';
+ if(rev===revision){put($('generated'),'small','FLAN-T5 · generated answer');put($('generated'),'p',out.generated_text.trim()||'No answer generated.');context.forEach((_,i)=>put($('generated'),'a','['+(i+1)+'] ').href='#e'+(i+1))}
+ }catch{status.textContent='The model could not run here. Check your connection and browser memory, then retry. The retrieved excerpts are still available.'}finally{b.disabled=false}
+};
+$('evaluate').onclick=()=>{const tests=[['Which model used a custom vocabulary?',0],['What correlated with translation quality?',1],['What are editable paths?',2],['When is automated repair applied?',3],['Which measurements include voltage and current?',4],['Why use SHAP?',5],['Who won the World Cup?',-1]];let pass=0;$('tests').replaceChildren();for(const [q,k] of tests){let r=rank(q,samples)[0]?.i??-1;pass+=Number(k===r);put($('tests'),'p',(k===r?'✓ ':'✗ ')+q+' → '+(r<0?'No match':'Passage '+(r+1)))}put($('tests'),'strong',pass+' of '+tests.length+' expected first results. This small check only measures retrieval.')};
+$('query').value=examples[0];run();
+</script></html>
